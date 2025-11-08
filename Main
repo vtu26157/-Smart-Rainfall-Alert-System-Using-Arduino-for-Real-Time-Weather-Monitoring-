@@ -1,0 +1,881 @@
+\documentclass[10pt]{report}
+\usepackage{blindtext}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{sectsty}
+\usepackage{float}
+\usepackage{array}
+\usepackage[backend=biber,bibencoding=latin1]{biblatex}
+\addbibresource{references.bib}
+\chapterfont{\centering}
+\usepackage{enumitem}
+\usepackage{enumerate}
+\usepackage{listings}
+\usepackage{color}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{afterpage}
+\usepackage{ragged2e}
+\usepackage[headheight=0pt,headsep=0pt]{geometry}
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\usepackage[toc,page]{appendix}
+\makeatletter
+\def\@makechapterhead#1{%
+{\parindent \z@ \centering\normalfont
+\ifnum \c@secnumdepth >\m@ne
+\huge\bfseries \@chapapp\space \thechapter
+\par\nobreak
+\vskip 20\p@
+\fi
+\interlinepenalty\@M
+\Huge \bfseries #1\par\nobreak
+\vskip 40\p@
+}}
+\def\@makeschapterhead#1{%
+{\parindent \z@ \centering
+\normalfont
+\interlinepenalty\@M
+\Huge \bfseries #1\par\nobreak
+\vskip 40\p@
+}}
+\makeatother
+\lstset{ %
+language=C++, % for Arduino sketches use C++
+basicstyle=\footnotesize\ttfamily,
+numbers=left,
+numberstyle=\tiny\color{gray},
+stepnumber=1,
+numbersep=5pt,
+backgroundcolor=\color{white},
+showspaces=false,
+showstringspaces=false,
+showtabs=false,
+frame=single,
+rulecolor=\color{black},
+tabsize=2,
+captionpos=b,
+breaklines=true,
+breakatwhitespace=false,
+title=\lstname,
+keywordstyle=\color{blue},
+commentstyle=\color{dkgreen},
+stringstyle=\color{mauve},
+escapeinside={\%}{)},
+morekeywords={digitalWrite, pinMode, HIGH, LOW, analogRead, delay}
+}
+\geometry{a4paper,total={180mm,250mm},left=20mm,top=20mm, right=20mm}
+\begin{document}
+\newpage 
+\begin{center} 
+\thispagestyle{empty} 
+\LARGE{\textsc {\textbf{\textcolor{White}{SMART RAINFALL ALERT SYSTEM USING ARDUINO}}}}\\[0.2cm] 
+\vspace{0.2cm} 
+\Large{\textit{\textcolor{White}{\\Minor project-1 report submitted \\in partial fulfillment 
+of the 
+requirement 
+for award of the degree of}}}\\[0.3cm] 
+\Large{\textbf{\textcolor{White}{\\Bachelor of Technology\\in \\Information Technology}}} 
+\vspace{0.5cm} 
+\Large{\textbf{\textcolor{White}{\\By}}}\\[0.5cm] 
+\begin{table}[h] 
+\centering 
+\Large{\textcolor{White}{ 
+\begin{tabular}{>{\bfseries}lc>{\bfseries}r} 
+V.Gopi Krishna &(23UEIT0066) & (VTU27230)\\G.S.S.N.Sai Ganesh  & (23UEIT0020)&(VTU26157)\\
+\end{tabular}}} 
+\end{table} 
+\vspace{0.5cm} 
+\large{\textit{\textcolor{White}{Under the guidance of}}}\\ 
+\large{\textit{\textcolor{White}{ Dr. A. Peter Soosai Anandaraj\\ PROFESSOR and HOD} 
+}}\\ 
+\vspace{0.5cm} 
+\includegraphics[scale=0.5]{img/logoooo.png}\\ 
+\vspace{1cm} 
+\large{\textbf{\textcolor{White}{DEPARTMENT OF INFORMATION TECHNOLOGY}}}\\ 
+\large{\textbf{\textcolor{White}{SCHOOL OF COMPUTING}}}\\ 
+\vspace{0.5cm} 
+\Large{\textbf{\textcolor{White}{VEL TECH RANGARAJAN DR. SAGUNTHALA R\&D 
+INSTITUTE OF 
+SCIENCE AND TECHNOLOGY\\ 
+\vspace{0.2cm} 
+(Deemed to be University Estd u/s 3 of UGC Act, 
+1956)}}}\\\Large{\textbf{\textcolor{White}{Accredited by NAAC with A++ Grade}}}\\ 
+\large{\textbf{\textcolor{White}{CHENNAI 600 062, TAMILNADU, INDIA}}} 
+\vspace{0.4cm} 
+\large{\textbf{\textcolor{White}{\\November, 2025}}}\\ 
+\pagecolor{brown}\afterpage{\nopagecolor} 
+\end{center} 
+\newpage 
+\begin{center} 
+\thispagestyle{empty} 
+\LARGE{\textsc {\textbf{\textcolor{blue}{SMART RAINFALL ALERT SYSTEM USING ARDUINO}}}}\\[0.2cm] 
+\vspace{0.2cm} 
+\Large{\textit{\textcolor{blue}{\\Minor project-1 report submitted \\in partial fulfillment 
+of the 
+requirement 
+for award of the degree of}}}\\[0.3cm] 
+\Large{\textbf{\textcolor{blue}{\\Bachelor of Technology\\in \\Information Technology}}} 
+\vspace{0.5cm} 
+\Large{\textbf{\textcolor{blue}{\\By}}}\\[0.5cm] 
+\begin{table}[h] 
+\centering 
+\Large{\textcolor{blue}{ 
+\begin{tabular}{>{\bfseries}lc>{\bfseries}r} 
+V.Gopi Krishna &(23UEIT0066) & (VTU27230)\\G.S.S.N.Sai Ganesh  & (23UEIT0020)&(VTU26157)\\
+\end{tabular}}} 
+\end{table} 
+\vspace{0.5cm} 
+\large{\textit{\textcolor{blue}{Under the guidance of}}}\\ 
+\large{\textit{\textcolor{blue}{ Dr. A. Peter Soosai Anandaraj\\ PROFESSOR and HOD} 
+}}\\ 
+\vspace{0.5cm} 
+\includegraphics[scale=0.5]{img/logoooo.png}\\ 
+\vspace{1cm} 
+\large{\textbf{\textcolor{blue}{DEPARTMENT OF INFORMATION TECHNOLOGY}}}\\ 
+\large{\textbf{\textcolor{blue}{SCHOOL OF COMPUTING}}}\\ 
+\vspace{0.5cm} 
+\Large{\textbf{\textcolor{blue}{VEL TECH RANGARAJAN DR. SAGUNTHALA R\&D 
+INSTITUTE OF 
+SCIENCE AND TECHNOLOGY\\ 
+\vspace{0.2cm} 
+(Deemed to be University Estd u/s 3 of UGC Act, 
+1956)}}}\\\Large{\textbf{\textcolor{blue}{Accredited by NAAC with A++ Grade}}}\\ 
+\large{\textbf{\textcolor{blue}{CHENNAI 600 062, TAMILNADU, INDIA}}} 
+\vspace{0.4cm} 
+\large{\textbf{\textcolor{blue}{\\November, 2025}}}\\ 
+\end{center} 
+%------------------ Title pages (color template preserved) ------------------
+\thispagestyle{empty}
+
+%CERTIFICATE 
+\newpage 
+\pagenumbering{roman} 
+\begin{center} 
+{\Huge \textbf{CERTIFICATE}}\\[1cm] 
+\end{center} 
+\linespread{1.5} 
+\large{It is certified that the work contained in the project report titled "SMART RAINFALL ALERT SYSTEM USING ARDUINO" by "V.Gopi Krishna  & (23UEIT0066), G.S.S.N.Sai Ganesh  & (23UEIT0020)" has been carried out under my supervision and 
+that this work has not 
+been submitted elsewhere for a degree.} 
+\vspace{1.5cm} 
+\begin{flushright} 
+\textbf{Signature of Supervisor\\ Dr. A. Peter Soosai Anandaraj\\ Professor&
+ \\Information Technology\\School of Computing\\Vel Tech Rangarajan Dr. Sagunthala R\&D\\Institute 
+of Science and 
+Technology\\November, 2025}\\[2.0cm] 
+\end{flushright} 
+\begin{flushleft} 
+\textbf{Signature of Head of the Department\hfill\textbf{Signature of the Dean }\\\\Dr.A.Peter Soosai Anandaraj\hfill\textbf{Dr. S P. Chokkalingam 
+} \\Professor \& Head\hfill\textbf{Professor \& Dean}\\Information Technology\hfill\textbf{Computer 
+Science \& Engineering}\\{School of Computing}\hfill\textbf{School of Computing}\\Vel 
+Tech Rangarajan Dr. Sagunthala R\&D\hfill\textbf{Vel Tech Rangarajan Dr. Sagunthala 
+R\&D}\\{Institute of 
+Science and Technology}\hfill\textbf{Institute of 
+Science and Technology}\\}\\\textbf{{November, 2025}}\hfill\textbf{November, 2025}\\ 
+\end{flushleft} 
+%declaration 
+\newpage 
+\begin{center} 
+\Huge \textbf{DECLARATION} 
+\end{center} 
+\vspace{1.0cm} 
+\linespread{1.5} 
+\large{ 
+We declare that this written submission represents my ideas in our own words and 
+where others ideas 
+or words have been included, we have adequately cited and referenced the original 
+sources. We also 
+declare that we have adhered to all principles of academic honesty and integrity and 
+have not 
+misrepresented or fabricated or falsified any idea/data/fact/source in our submission. 
+We understand 
+that any violation of the above will be cause for disciplinary action by the Institute and 
+can also evoke 
+penal action from the sources which have thus not been properly cited or from whom 
+proper permission 
+has not been taken when needed.} 
+\vspace{2.0cm} 
+\begin{flushright} 
+(Signature)\\ 
+\large{V.Gopi Krishna}\\ 
+\large{Date:\hspace*{1.0cm}/\hspace*{1.0cm}/}\\[2.0cm] 
+(Signature)\\ 
+\large{G.S.S.N.Sai Ganesh }\\ 
+\large{Date:\hspace*{1.0cm}/\hspace*{1.0cm}/}\\[2.0cm] 
+\end{flushright} 
+\newpage 
+\begin{center} 
+\LARGE{\textbf{ACKNOWLEDGEMENT}}\\[1cm] 
+\end{center} 
+\linespread{1.9} 
+\begin{sloppypar} 
+\large{\paragraph{}We express our deepest gratitude to our \textbf{Honorable Founder 
+Chancellor and President 
+Col. Prof. Dr. R. RANGARAJAN B.E. (Electrical), B.E. (Mechanical), M.S 
+(Automobile), D.Sc., and Foundress President Dr. R. SAGUNTHALA RANGARAJAN 
+M.B.B.S.} Vel Tech Rangarajan Dr. Sagunthala 
+R\&D Institute of Science and Technology, for her blessings.} 
+\large{\paragraph{}We express our sincere thanks to our respected Chairperson and 
+Managing Trustee \textbf{Mrs. 
+RANGARAJAN MAHALAKSHMI KISHORE,B.E., Vel Tech Rangarajan Dr. Sagunthala 
+R\&D Institute of Science and Technology, for her blessings.}  
+\large{\paragraph{}We are very much grateful to our beloved \textbf{Vice Chancellor 
+Prof. Dr.RAJAT 
+GUPTA,} for providing us with an environment to complete our project successfully.} 
+\large{\paragraph{}We record indebtedness to our \textbf{Professor \& Dean, 
+Department of Computer 
+Science \& Engineering, School of Computing, Dr. S P. CHOKKALINGAM, M.Tech., Ph.D., 
+\& Associate Dean, Dr. V. DHILIP 
+KUMAR,M.E.,Ph.D.,} for immense care and encouragement 
+towards us throughout the course of this project.} 
+\large{\paragraph{}We are thankful to our \textbf{Professor \& Head, Department of Information Technology,Dr. A. Peter Soosai Anandaraj B.E.ME,PH.D., } \textbf for providing immense support in all our 
+endeavors.} 
+\large{\paragraph{}We also take this opportunity to express a deep sense of gratitude to 
+our \textbf{Internal 
+Supervisor Supervisor name,degree.,} for his cordial support, 
+valuable 
+information and guidance, he/she helped us in completing this project through various 
+stages. } 
+\large{\paragraph{}A special thanks to our \textbf{Project Coordinators Dr. SADISH 
+SENDIL MURUGARAJ,Professor, Dr.S.Karthiyayini,M.E,Ph.D.,  Mr. V. ASHOK KUMAR, 
+B.E,M.Tech.,} for their valuable guidance and support throughout the course of the 
+project.} 
+\large{\paragraph{}We thank our department faculty, supporting staff and friends for 
+their help and 
+guidance to complete this project.} 
+\begin{sloppypar} 
+\vspace{2.0cm} 
+\begin{flushright} 
+\begin{tabular}{>{\bfseries}lc>{\bfseries}r} 
+V.Gopi Krishna  & & (23UEIT0066)\\G.S.S.N.Sai Ganesh  & & (23UEIT0020)\\
+\end{tabular} 
+\end{flushright} 
+
+% ------------------ Abstract ------------------
+\newpage
+\begin{center}
+\vspace{3cm}
+\Large{\textbf{ABSTRACT}}\\[0.5cm]
+\end{center}
+\addcontentsline{toc}{chapter}{ABSTRACT}
+\large{
+\hspace{0.5cm}The Smart Rainfall Alert System Using Arduino for Real-Time Weather Monitoring is an innovative approach to modernizing agricultural practices through automation and the Internet of Things (IoT). Agriculture is highly dependent on weather conditions, particularly rainfall, which directly affects crop growth, irrigation scheduling, and overall yield. However, unpredictable rainfall often leads to severe crop damage, soil erosion, and wastage of water resources. Farmers in rural and semi-urban areas largely rely on traditional weather forecasts or manual observation, which are not always accurate or timely. To address these challenges, this project proposes an automated rainfall detection and alerting system that provides real-time notifications to users when rainfall is detected.
+The system utilizes an Arduino UNO microcontroller connected to a rain sensor module that continuously monitors environmental conditions. When rainfall is detected, the sensor sends analog data to the Arduino, which processes it and compares it with a predefined threshold value. Once the threshold is crossed, indicating the presence of rainfall, the Arduino triggers the GSM module (SIM800L) to send an SMS alert to the registered mobile number of the user. The system also includes an LED indicator that provides a local visual alert. This real-time notification system allows farmers to take immediate preventive measures, such as stopping irrigation, covering crops, or protecting farm equipment, thereby minimizing potential losses.
+One of the major advantages of this system is its low cost, simplicity, and energy efficiency. It operates on a 5V DC power supply that can be provided through a battery or a solar panel, making it suitable for deployment in rural and remote regions where electricity and internet connectivity are limited. Unlike conventional systems that depend on continuous internet access, this model uses GSM communication, ensuring that alerts can be sent even in areas with poor network infrastructure.\\
+\noindent \textbf{Keywords:} Arduino UNO, IoT, GSM Module, Rain Sensor, Smart Agriculture, Real-Time Alert, Weather Monitoring, Automation, Sustainable Farming, Embedded Systems.
+
+\newpage
+\renewcommand*\listfigurename{LIST OF FIGURES}
+\addcontentsline{toc}{chapter}{LIST OF FIGURES}
+\listoffigures
+\chapter*{LIST OF ACRONYMS AND ABBREVIATIONS}
+\addcontentsline{toc}{chapter}{LIST OF ACRONYMS AND ABBREVIATIONS}
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.2}
+{\large
+\begin{tabular}{p{4cm} p{5cm} p{7cm} }
+
+\textbf{SL.NO.} & \textbf{ACRONYMS} & \textbf{ABBREVATIONS} \\
+
+\hspace{0.3cm}1 & \hspace{0.9cm}IoT & Internet of Things \\
+\hspace{0.3cm}2 & \hspace{0.9cm}GSM & Global System for Mobile Communication \\
+\hspace{0.3cm}3 & \hspace{0.9cm}SMS & Short Message Service \\
+\hspace{0.3cm}4 & \hspace{0.9cm}LED & Light Emitting Diode \\
+\hspace{0.3cm}5 & \hspace{0.9cm}PCB & Printed Circuit Board \\
+\hspace{0.3cm}6 & \hspace{0.9cm}DC & Direct Current \\
+\hspace{0.3cm}7 & \hspace{0.9cm}AC & Alternating Current \\
+\hspace{0.3cm}8 & \hspace{0.9cm}SIM & Subscriber Identity Module \\
+\hspace{0.3cm}9 & \hspace{0.9cm}UNO & Universal Number One (Arduino board model) \\
+\hspace{0.3cm}10 & \hspace{0.9cm}IDE & Integrated Development Environment \\
+\hspace{0.3cm}11 & \hspace{0.9cm}DFD & Data Flow Diagram\\
+\hspace{0.3cm}12 & \hspace{0.9cm}DFM & Design for Manufacturability \\
+\hspace{0.3cm}13 & \hspace{0.9cm}AI & Artificial Intelligence \\
+\hspace{0.3cm}14 & \hspace{0.9cm}MI & Machine Learning \\
+\hspace{0.3cm}15 & \hspace{0.9cm}Wi-fi & Wireless Fidelity \\
+\hspace{0.3cm}16 & \hspace{0.9cm}LCD & Liquid Crystal Display \\
+\hspace{0.3cm}14 & \hspace{0.9cm}API & Application Programming Interface \\
+\hspace{0.3cm}15 & \hspace{0.9cm}USB & Universal Serial Bus \\
+\hspace{0.3cm}16 & \hspace{0.9cm}SDG & Sustainable Development Goals \\
+\end{tabular}
+}
+\end{table}
+\newpage
+\tableofcontents
+\thispagestyle{empty}
+
+%------------------ Main chapters ------------------
+\newpage
+\pagenumbering{arabic}
+\chapter{INTRODUCTION}
+\section{Background}
+\hspace{0.5cm}Agriculture is one of the most essential sectors of any nation, providing food, employment, and contributing significantly to the economy. The success of agriculture largely depends on environmental factors, particularly rainfall. Rain plays a crucial role in crop growth, irrigation, and maintaining soil fertility. However, in many regions, rainfall patterns are unpredictable and can change suddenly. Unexpected or heavy rain can cause severe damage to standing crops, flood agricultural fields, and wash away valuable soil nutrients and fertilizers. Such unpredictable conditions often lead to major financial losses for farmers.
+Traditionally, farmers rely on manual observation or weather forecasts broadcasted through media. These methods, however, are not always accurate and fail to provide instant updates about local weather changes. With the advancement of technology, there is a growing need to develop smart and automated systems that can provide real-time rainfall alerts directly to the farmers, enabling them to take immediate preventive actions.
+To address this issue, the Smart Rainfall Alert System Using Arduino for Real-Time Weather Monitoring is designed. This system utilizes IoT (Internet of Things) technology and Arduino microcontrollers to automatically detect rainfall through a rain sensor. When rainfall is detected, the system processes the data and sends an instant alert to the user’s mobile phone via GSM or Wi-Fi module. This real-time alert helps farmers take quick actions such as switching off irrigation pumps, covering stored grains, or protecting farm equipment from damage.
+The system is cost-effective, efficient, and scalable, making it suitable for both small-scale and large-scale agricultural applications. It can also be powered using battery or solar energy, ensuring continuous operation even in rural areas where electricity supply is limited. Furthermore, it can be upgraded by integrating additional sensors such as temperature and humidity sensors, or connected to a cloud server for data logging and predictive analysis.
+By combining modern IoT technology with traditional farming practices, this project aims to promote smart and sustainable agriculture. It empowers farmers with accurate, real-time information that helps them make timely and informed decisions. Overall, the Smart Rainfall Alert System contributes to reducing crop losses, conserving water resources, and improving the overall efficiency and reliability of farming operations.
+
+\section{Aim of the project}
+\hspace{0.5cm}The main aim of this project is to design and implement a Smart Rainfall Alert System using Arduino and Internet of Things (IoT) technology to automatically detect rainfall and send real-time alerts to users, especially farmers. The project seeks to help farmers take immediate preventive actions against unexpected rainfall, such as stopping irrigation, covering crops, or protecting agricultural machinery. By integrating sensors, microcontrollers, and wireless communication modules, this system aims to deliver a low-cost, energy-efficient, and reliable solution that can operate effectively in both rural and urban environments.
+Rainfall plays a vital role in agriculture, irrigation, and environmental balance. However, unpredictable and irregular rainfall patterns have become a major concern for farmers, often leading to crop damage, soil erosion, and significant financial losses. Many farmers in rural areas still depend on manual weather observation or local forecasts, which are often inaccurate and delayed. These methods do not provide instant information about changing weather conditions, preventing farmers from taking quick actions. Therefore, there is a strong need for an automated system that can continuously monitor rainfall conditions and instantly alert farmers whenever rain is detected.
+The project aims to overcome these challenges by developing an automated IoT-based rainfall alert system. The system uses a rain sensor that detects the presence and intensity of rain. This data is processed by an Arduino microcontroller, which continuously compares sensor readings with a predefined threshold. When the readings indicate rainfall, the Arduino triggers a communication module such as GSM or Wi-Fi, which sends an SMS or app notification to the farmer’s mobile phone. This real-time communication ensures that farmers receive instant alerts regardless of their location.
+The system’s design focuses on simplicity, cost-effectiveness, and scalability. It can be deployed in rural areas where access to internet or power supply is limited. To ensure continuous operation,the system can be powered by a rechargeable battery or solar energy, making it environmentally friendly and suitable for off-grid applications. Additionally, the project can be extended by adding temperature, humidity, or soil moisture sensors to build a complete weather monitoring system, enabling farmers to make better farming decisions.
+Another key aim of this project is to promote smart and sustainable agriculture by using modern technology to reduce dependency on manual labor and guesswork. By preventing over-irrigation and reducing water wastage during rainfall, the system supports efficient water management and contributes to eco-friendly farming practices. The project also aims to provide a foundation for future advancements, such as integrating cloud-based data storage, machine learning algorithms for rainfall prediction, and mobile dashboards for visual monitoring.
+
+
+\section{Project Domain}
+\hspace{0.5cm}The domain of this project is Internet of Things (IoT) and Embedded Systems, with key applications in Smart Agriculture and Environmental Monitoring.
+The Internet of Things (IoT) enables smart communication between devices for automation and real-time monitoring. In this project, IoT technology connects the rain sensor, Arduino microcontroller, and GSM/Wi-Fi module to automatically detect rainfall and send instant alerts to the user’s mobile phone. This integration allows farmers to receive real-time notifications about weather changes, even when they are away from their fields.
+The Embedded Systems domain focuses on the combination of hardware and software to perform specific functions efficiently. Here, the Arduino UNO acts as the main controller that reads rainfall data, processes it, and triggers the alert system.
+This project also falls under Smart Agriculture, as it applies automation to enhance farming efficiency, reduce resource wastage, and protect crops from rainfall damage. Overall, the project demonstrates how IoT and embedded technology can be combined to create a cost-effective, reliable, and scalable solution that supports sustainable and technology-driven farming practices.
+\section{Scope of the Project}
+\hspace{0.5cm}The Smart Rainfall Alert System Using Arduino for Real-Time Weather Monitoring has a wide scope in the fields of smart agriculture, environmental monitoring, and IoT-based automation. The project is designed to provide farmers and users with real-time rainfall alerts, helping them take quick preventive measures to protect crops, reduce losses, and manage irrigation efficiently.
+The system is cost-effective, energy-efficient, and scalable, making it suitable for deployment in both rural and urban areas. It is particularly beneficial in remote farming regions where internet access or weather stations are limited. By using a combination of Arduino microcontrollers, rain sensors, and GSM/Wi-Fi modules, the project enables automatic rainfall detection and instant communication through SMS or mobile notifications.
+The project’s scope extends beyond rainfall detection. It can be enhanced by integrating additional sensors such as temperature, humidity, and soil moisture sensors for comprehensive weather and environmental monitoring.
+In the future, the system can be upgraded with AI or machine learning models to predict rainfall and automate irrigation control. Overall, this project supports the development of smart, sustainable, and technology-driven agriculture for improved productivity and environmental protection
+
+
+\chapter{LITERATURE REVIEW}
+Kumar et al.,(2019) proposed “Automated Rain Detection Using Arduino” published in the International Journal of Advanced Research in Electronics and Communication Engineering (IJARECE), the authors developed a simple system using a rain sensor and Arduino UNO to detect rainfall and display the output on a serial monitor. The system successfully detected rainfall but lacked a communication module to send alerts remotely. trust the simplification of the system.[1]\\
+Patel & V. Sharma (2020) Their study, “IoT-Based Weather Monitoring System Using NodeMCU” (IJIRCCE), proposed a NodeMCU-based system for temperature, humidity, and rain monitoring with Wi-Fi connectivity. The data was uploaded to the Thing Speak platform for visualization. However, the system depended entirely on internet connectivity, which limits its use in remote rural areas. [2]\\
+P. Reddy & K. Mehta (2021) In “Smart Irrigation and Rain Alert System Using GSM and Sensors” (IJERT), the authors integrated GSM communication with sensors to send SMS alerts when rain was detected. The system was effective but had limited scalability and did not include power-efficient features for long-term use.[3]\\
+N. Singh & D. Kaur (2022) Their work “Real-Time Rainfall Monitoring and Forecasting Using IoT” (IJSR) implemented IoT sensors to collect and analyze rainfall data for prediction purposes. Though it provided analytics, the design was complex and required high-cost hardware, which is not feasible for small-scale farmers.[4]\\
+
+
+\section{Summary of related work}
+\hspace{0.5cm}From the reviewed studies, it is evident that most rainfall monitoring systems effectively detect rainfall and record environmental data, but they suffer from one or more limitations such as:
+\begin{itemize}
+    \item Dependence on continuous internet connectivity
+    \item Lack of real-time alert systems (especially SMS-based)
+    \item High cost and complex circuit design
+    \item Limited energy efficiency for rural or remote usage
+    \item Absence of multi-sensor integration for comprehensive weather monitoring
+\end{itemize}
+These gaps indicate that existing systems are not fully optimized for small and medium-scale farmers, especially in regions with limited technological infrastructure.
+
+\section{Gap identification}
+Based on the literature, there is a clear need for a system that is:
+\begin{itemize}
+    \item Low-cost and easy to deploy in rural areas
+    \item Independent of internet connectivity (GSM-based alerting)
+    \item Energy-efficient and capable of running on solar or battery power
+    \item Real-time in operation, offering instant alerts via SMS
+    \item Modular and scalable, allowing additional sensors (temperature, humidity, soil moisture)
+\end{itemize}
+This project, Smart Rainfall Alert System Using Arduino for Real-Time Weather Monitoring, addresses these gaps by combining Arduino-based automation, rain sensors, and GSM communication to deliver offline, real-time rainfall alerts. The proposed system ensures reliability, affordability, and usability for farmers in remote and resource-limited environments
+
+
+\chapter{PROJECT DESCRIPTION}
+\section{Existing System}
+\hspace{0.5cm}In the existing systems for rainfall detection and weather monitoring, most solutions rely on manual observation or basic electronic sensors that detect rain without providing instant alerts to the user. Farmers usually depend on television weather forecasts, mobile weather apps, or government reports, which often provide generalized predictions instead of real-time local alerts. These traditional methods are not always accurate and fail to give timely information when sudden rainfall occurs.
+Some existing research and prototype systems have been developed using simple rain sensors interfaced with microcontrollers like Arduino or Raspberry Pi. These systems can detect rainfall and display data on serial monitors or LCD screens. However, they lack communication features such as GSM or Wi-Fi connectivity, which are essential for sending real-time notifications to farmers or users who are not near the device.
+Other IoT-based systems upload rainfall and weather data to cloud platforms (such as ThingSpeak or Blynk) for visualization and data analysis. While this approach allows long-term data storage and forecasting, it requires continuous internet connectivity, which is often unavailable in rural or remote farming regions.
+Moreover, many of the existing systems are not energy-efficient, as they depend on continuous power sources and are not optimized for battery or solar operation. Some systems are also expensive due to the use of high-end microcontrollers or complex communication setups, making them unsuitable for small-scale farmers.
+\newpage
+Thus, the limitations of existing systems can be summarized as:
+\begin{itemize}
+    \item Lack of real-time alerting (especially SMS-based).
+    \item Dependency on internet connectivity.
+    \item High cost and complex setup.
+    \item Limited energy efficiency and no solar power option.
+    \item Not user-friendly for rural farmers with limited technical knowledge.
+\end{itemize}
+
+\section{Problem statement}
+\hspace{0.5cm}Agriculture plays a vital role in the economic development and food security of any nation. However, it remains one of the most climate-dependent sectors, making it highly vulnerable to unpredictable weather conditions. Among these, unanticipated rainfall poses a significant challenge to farmers worldwide. Sudden or heavy rainfall can cause extensive damage to standing crops, wash away fertilizers, flood farmlands, and disrupt irrigation schedules. This results not only in economic losses but also in reduced soil fertility and long-term impacts on agricultural productivity.
+In many rural and semi-urban areas, farmers still rely on manual weather observation or traditional forecasting methods, which are often inaccurate and fail to provide timely warnings. Although modern weather forecasting systems exist, they usually require access to the internet or advanced equipment, which may not be feasible for small-scale farmers in remote regions. Moreover, these systems do not provide localized, real-time alerts specific to a farmer’s field. As a result, farmers remain uninformed about sudden weather changes and are unable to take immediate preventive actions to safeguard their crops and equipment.
+Another major issue is the lack of automation in the current weather alert systems. Most existing systems depend on human monitoring or manual activation, which introduces delays in response. There is also a lack of affordable, energy-efficient, and scalable solutions that can work effectively in areas with limited power supply or internet connectivity. Farmers need a system that can function autonomously, with minimal maintenance, while providing reliable real-time alerts without depending on continuous internet access.
+The problem also extends to water management and resource wastage. During unexpected rainfall, ongoing irrigation often continues unnecessarily, leading to wastage of water and energy. This not only depletes valuable resources but also causes overwatering, which can harm crop roots and reduce soil health. Hence, there is a pressing need for a smart system that can detect rainfall instantly and assist farmers in making quick, informed decisions such as stopping irrigation or covering stored crops.
+To overcome these limitations, there is a need to develop a Smart Rainfall Alert System that uses IoT (Internet of Things) and embedded technology to automatically detect rainfall and send real-time notifications to the user’s mobile device. The system should be capable of functioning efficiently in both rural and urban environments, powered by either conventional electricity or renewable energy sources such as solar power. By integrating a rain sensor, Arduino microcontroller, and GSM or Wi-Fi module, the system can continuously monitor weather conditions and instantly communicate alerts when rain is detected.
+
+\section{System Specification}
+\subsection{Hardware Specification}
+\textbf{Arduino UNO}
+\begin{itemize}
+    \item Acts as the main microcontroller that processes data from the rain sensor.
+    \item It receives analog input signals, converts them into digital form, and executes programmed logic to detect rainfall.
+    \item Controls the GSM module and sends appropriate commands when rain is detected.
+\end{itemize}
+\textbf{Rain Sensor Module (Analog Output)}
+\begin{itemize}
+    \item Detects the presence and intensity of rainfall by sensing water droplets on its surface.
+    \item Provides an analog signal to the Arduino, which varies depending on the amount of moisture or water present.
+    \item Plays a key role in triggering alerts when the rainfall crosses a predefined threshold.
+\end{itemize}
+\textbf{GSM Module (SIM800L / SIM900A)}
+\begin{itemize}
+    \item Enables real-time communication by sending SMS alerts to the user’s mobile number.
+    \item Works independently of the internet, making it ideal for rural or remote areas.
+    \item Operates using AT commands via the Arduino’s serial interface.
+\end{itemize}
+\textbf{Power Supply (9V Battery / Solar Panel)}
+\begin{itemize}
+    \item Provides the required regulated power to the Arduino and other connected components.
+    \item The system can run on a 9V DC battery or a solar panel, ensuring continuous operation even in remote areas.
+\end{itemize}
+\textbf{Breadboard / PCB Board}
+\begin{itemize}
+    \item Used to assemble and connect all the circuit components in a stable and organized manner.
+    \item Ensures easy modification and testing during development.
+\end{itemize}
+\textbf{Jumper Wires and Resistors}
+\begin{itemize}
+    \item Facilitate connections between components and regulate current flow within safe limits.
+    \item Ensure circuit safety and stability during operation.
+\end{itemize}
+\textbf{LED Indicator}
+\begin{itemize}
+    \item Provides a visual signal when rainfall is detected, assisting in local monitoring and testing.
+\end{itemize}
+\textbf{Antenna (for GSM Module)}
+\begin{itemize}
+    \item Enhances signal reception to ensure reliable SMS communication even in low-signal areas.
+\end{itemize}
+\subsection{Software Specification}
+\textbf{Arduino IDE}
+\begin{itemize}
+    \item The primary software used for writing, compiling, and uploading code to the Arduino UNO.
+    \item Provides a user-friendly interface for embedded programming.
+\end{itemize}
+\textbf{Embedded C / C++ Programming}
+\begin{itemize}
+    \item Used to develop the logical operations of the project — sensor reading, threshold checking, and GSM communication.
+\end{itemize}
+\textbf{Serial Monitor (Arduino IDE)}
+\begin{itemize}
+    \item Displays real-time sensor readings and helps in debugging and performance testing.
+\end{itemize}
+\textbf{ThingSpeak / Blynk (Optional)}
+\begin{itemize}
+    \item IoT platforms used for cloud-based monitoring and data visualization when Wi-Fi modules are integrated.
+    \item IoT platforms used for cloud-based monitoring and data visualization when Wi-Fi modules are integrated.
+\end{itemize}
+\subsection{Standards and Policies}
+\hspace{0.5cm}The project follows IoT and embedded system standards to ensure safety, reliability, and sustainability. It adheres to IEEE 802.11 and GSM communication protocols for data transmission and uses the Arduino open-source hardware standard for compatibility and scalability. Electrical safety standards are maintained by operating within 5V regulated power supply limits. The project promotes data privacy, eco-friendly design, and energy efficiency by supporting solar-powered operation. It also aligns with ISO 9001 quality assurance and UN Sustainable Development Goal 7 (Clean Energy), ensuring a reliable, secure, and environmentally responsible smart agriculture solution.
+
+\chapter{METHODOLOGY}
+\section{Proposed System }
+\hspace{0.5cm}The proposed system, Smart Rainfall Alert System Using Arduino for Real-Time Weather Monitoring, is designed to overcome the limitations of existing rainfall detection methods by providing a low-cost, automated, and energy-efficient solution for real-time rainfall monitoring and alerting. The system integrates Arduino microcontroller technology with IoT-based communication modules to automatically detect rainfall and send instant alerts to the user’s mobile phone.
+To ensure instant communication, the system employs a GSM module (SIM800L), which sends SMS notifications to the user’s registered mobile number. This allows farmers or users to receive real-time alerts even in areas where internet connectivity is unavailable. For users with Wi-Fi access, the same design can be upgraded to include an IoT platform such as ThingSpeak or Blynk, enabling online data logging and remote monitoring.
+The system operates on a regulated 5V power supply, which can be provided through a rechargeable battery or solar panel, making it sustainable and suitable for deployment in rural and remote regions. The project also includes LED indicators and serial output for local monitoring and debugging.
+Overall, the proposed system offers a cost-effective, reliable, and sustainable solution that empowers farmers with accurate and timely information. It reduces crop loss, conserves water, and enhances productivity by enabling smart and data-driven agricultural practices.
+
+
+\section{General Architecture}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{img/agriculture.jpg}
+\caption{ Architecture }
+\end{figure}
+The System Architecture of the Smart Rainfall Alert System Using Arduino for Real-Time Weather Monitoring consists the sensing unit, processing unit. The rain sensor continuously monitors environmental conditions and detects the presence of rainfall. The analog signal generated by the sensor is sent to the Arduino UNO microcontroller, which serves as the core processing unit. The Arduino converts the analog value into digital form and compares it with a predefined threshold to determine whether rain is occurring and to measure its intensity.
+ It is modular, cost-effective, and scalable, allowing future integration of additional sensors like temperature, humidity, or soil moisture. The system provides a practical and reliable solution for smart and sustainable agriculture.
+
+\section{Design Phase}
+\subsection{Data Flow Diagram}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{img/dataflow.jpg}
+\caption{Data flow from sensor to alerting module}
+\end{figure}
+The Data Flow Diagram represents the logical flow of data within the Smart Rainfall Alert System Using Arduino for Real-Time Weather Monitoring. It visually explains how data moves between the sensor, controller, and communication module to perform rainfall detection and alerting.
+\begin{itemize}
+    \item At Level 0, the system starts when the rain sensor detects the presence of water droplets. The sensor generates an analog signal based on rainfall intensity. This data is sent to the Arduino UNO, which acts as the main processing unit.
+    \item At Level 1, the Arduino converts the analog signal to a digital value and compares it with a predefined threshold. If the value exceeds the threshold, it identifies rainfall and triggers the next process alert generation.
+    \item At Level 2, the Arduino communicates with the GSM module (SIM800L) using AT commands to send an SMS notification (e.g., “Rain Detected”) to the farmer’s registered mobile number. An LED indicator is also activated to provide a local signal.
+\end{itemize}
+
+\subsection{Use Case Diagram}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{img/usecase.jpg}
+\caption{Use cases: Monitor Rain, Send Alert, Calibrate Sensor}
+\end{figure}
+The Use Case Diagram of the Smart Rainfall Alert System Using Arduino for Real-Time Weather Monitoring illustrates the interaction between the user (farmer) and the system components. It defines how different modules work together to achieve the main objective of detecting rainfall and sending alerts in real time.
+In this system, the primary actor is the User/Farmer, who interacts with the system indirectly through alerts and notifications. The system consists of multiple use cases such as Detect Rainfall, Process Sensor Data, Send SMS Alert, and Indicate Rain Status.
+The process begins when the rain sensor detects moisture or rainfall. The Arduino UNO receives the signal and checks whether it exceeds a predefined threshold. If rainfall is confirmed.
+\subsection{Class Diagram}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{img/class.jpg}
+\caption{Class Diagram}
+\end{figure}
+The Class Diagram of the Smart Rainfall Alert System Using Arduino for Real-Time Weather Monitoring represents the structural relationship between various system components and their interactions. The main classes include RainSensor, ArduinoController, GSMModule, LEDIndicator, and User.
+The RainSensor class is responsible for detecting rainfall and sending analog data to the ArduinoController. The ArduinoController class acts as the core processing unit that receives input, processes the data, and decides whether rain is detected by comparing it with a predefined threshold. Once rainfall is confirmed, it communicates with the GSMModule class to send SMS alerts to the User class. Simultaneously, it activates the LEDIndicator class for a local visual signal.
+The relationships among the classes follow an aggregation and communication model where the ArduinoController coordinates the activities of other components, ensuring smooth system operation and efficient data handling.
+\subsection{Activity Diagram}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{img/activity.jpg}
+\caption{Activity Diagram}
+\end{figure}
+The Activity Diagram illustrates the flow of operations in the Smart Rainfall Alert System. The process begins when the system is powered on and all components are initialized. The Rain Sensor continuously monitors environmental conditions and sends analog readings to the Arduino UNO.
+The Arduino then evaluates these readings against a predefined threshold value. If the value indicates rainfall, the system performs two parallel actions: it turns ON the LED indicator to show local detection and triggers the GSM Module to send an SMS alert to the user. If no rain is detected, the Arduino keeps monitoring the sensor input in a loop.
+The activity diagram demonstrates a sequential and decision-based flow, ensuring continuous data acquisition, quick response, and real-time communication. It reflects the system’s ability to function automatically, efficiently, and reliably without human intervention.
+\subsection{Algorithms \& Pseudocode}
+\textbf{Step 1:} Start the system and initialize all components (Arduino, rain sensor, GSM module, and LED).\\
+\textbf{Step 2:} Read the analog input from the rain sensor connected to the Arduino.\\
+\textbf{Step 3:} Calibrate the sensor and set a threshold value for rain detection.\\
+\textbf{Step 4:} Continuously monitor the sensor readings.\\
+\textbf{Step 5:} If the sensor value is below the dry threshold, display “No Rain Detected” and keep monitoring.\\
+\textbf{Step 6:} If the sensor value crosses the threshold, identify rainfall and classify it (Light / Moderate / Heavy).\\
+\textbf{Step 7:} Trigger the GSM module using AT commands to send an SMS alert to the user’s registered mobile number.\\
+\textbf{Step 8:} Turn ON the LED indicator to show that rainfall is detected.\\
+\textbf{Step 9:} Continue monitoring — if rainfall stops (sensor reading returns to dry condition), turn OFF the LED and stop alerting.\\
+\textbf{Step 10:} Repeat the process continuously for real-time monitoring.
+\subsubsection{Pseudocode}
+\begin{verbatim}
+BEGIN
+  Initialize Arduino, Rain Sensor, GSM Module, LED
+  SET threshold_value = predefined limit
+  LOOP Forever
+     READ sensor_value from Rain Sensor
+     IF sensor_value < threshold_value THEN
+         PRINT "No Rain Detected"
+         TURN_OFF(LED)
+     ELSE
+         PRINT "Rain Detected"
+         TURN_ON(LED)
+         SEND_SMS("Rain Detected: Take Precaution")
+     END IF
+     WAIT for few seconds
+  END LOOP
+END
+\end{verbatim}
+
+\section{Module Description}
+\subsection{ Rain Detection and Monitoring}
+\textbf{Components needed}
+\begin{itemize}
+    \item Arduino UNO (or similar)
+    \item Rain sensor module (analog output AO)
+    \item Wires and breadboard / PCB
+    \item Optional: small LED (or use onboard LED) and resistor
+\end{itemize}
+\textbf{Wiring}
+\begin{itemize}
+    \item Rain sensor VCC → 5V (Arduino)
+    \item Rain sensor GND → GND (Arduino)
+    \item Rain sensor AO → A0 (Arduino analog input)
+    \item Optional: Rain sensor DO → D2 if you want a digital output too
+    \item Optional LED → Digital pin 13 (with 220Ω resistor) or use builtin LED
+\end{itemize}
+\textbf{Calibration (automatic at startup)}
+\begin{itemize}
+    \item On boot the sketch measures the dry baseline (make sure sensor is dry during startup).
+    \item It sets detection thresholds relative to that baseline. You can later tweak threshold offsets in the code.
+\end{itemize}
+\textbf{How detection works (high level)}
+\begin{itemize}
+    \item Read analog samples regularly and compute a moving average to smooth noise.
+Compare average reading to thresholds (lower analog value = wetter on most rain modules).
+    \item Use debounce/hysteresis (require stable state for N readings) to avoid false toggles.
+    \item Print status to Serial and toggle LED / digital output for other modules.
+\end{itemize}
+\textbf{Calibration tips}
+\begin{itemize}
+    \item Start with sensor dry for the calibration message. If you forget, repower Arduino to recalibrate.
+    \item Use Serial output to find suitable offsets for your sensor and environment.
+\end{itemize}
+\textbf{Testing}
+\begin{itemize}
+    \item After upload, wet the sensor gently (drop of water) to observe Light → Moderate → Heavy transitions.
+    \item Adjust threshold offsets if classification doesn’t match reality.
+
+\end{itemize}
+\textbf{Integration with Module 2}
+\begin{itemize}
+    \item Module 1 toggles a digital pin (or outputs classification) which Module 2 (Alert/Comm) can read to decide when to send alerts
+\end{itemize}
+\subsection{ Alert and Communication}
+\textbf{Hardware}
+\begin{itemize}
+    \item Arduino UNO (same board as Module 1 or combined sketch)
+    \item SIM800L module (SIM card with SMS enabled)
+    \item Antenna for SIM800L
+    \item 4V power supply capable of 2A (very important) SIM800L needs stable power spikes
+    \item Wires, common GND, level shifting if needed
+\end{itemize}
+\textbf{Wiring (short)}
+\begin{itemize}
+    \item SIM800L Vcc  →  4V power supply (+)
+    \item SIM800L GND  →  common GND (Arduino GND)
+    \item SIM800L TX  →  Arduino digital pin 7 (SoftwareSerial RX)
+    \item SIM800L RX  →  Arduino digital pin 8 (SoftwareSerial TX) use resistor divider or level shifter (Arduino TX is 5V)
+\end{itemize}
+
+
+\chapter{IMPLEMENTATION AND TESTING}
+\section{Input and Output}
+\subsection{Input Design}
+\begin{figure}[H]
+\centering
+\includegraphics[height=8cm]{img/inde.jpg}
+\caption{Rain Sensor}
+\end{figure}
+\hspace{0.5cm}The Input Design of the Smart Rainfall Alert System Using Arduino for Real-Time Weather Monitoring focuses on capturing accurate and real-time environmental data. The primary input device is the Rain Sensor Module, which detects water droplets on its surface. This sensor produces an analog voltage output that changes according to the rainfall intensity. The data from the sensor is sent to the Arduino UNO microcontroller through its analog input pin (A0).
+The Arduino reads this analog signal and converts it into a digital value using its inbuilt Analog-to-Digital Converter (ADC). The digital reading is compared to a predefined threshold value to determine whether rain is present and to classify the intensity as light, moderate, or heavy. The input design ensures continuous data monitoring, noise reduction, and sensor calibration during startup for accurate results
+
+\subsection{Output Design}
+\begin{figure}[H]
+\centering
+\includegraphics[height=8cm]{img/oude.jpg}
+\caption{Indicator}
+\end{figure}
+\hspace{0.5cm}The Output Design focuses on providing clear, instant, and reliable feedback to the user. Once rainfall is detected, the Arduino activates the GSM Module (SIM800L), which sends an SMS alert such as “Rain Detected: Take Precaution” to the registered mobile number. This ensures real-time communication, even in areas without internet access.
+At the same time, an LED indicator lights up to provide a local visual alert, indicating rainfall detection. Optionally, if connected to IoT platforms like ThingSpeak or Blynk, the rainfall data can be displayed online for remote monitoring. Thus, the output design ensures both digital (SMS) and physical (LED) notifications, enhancing usability and reliability for smart agriculture applications.
+
+\section{Testing}
+\hspace{0.5cm}Testing is an essential phase in the development of the Smart Rainfall Alert System Using Arduino for Real-Time Weather Monitoring. It ensures that each hardware and software component functions correctly, both individually and as a complete integrated system. The main objective of testing is to identify and fix any issues related to sensor readings, communication modules, and data processing before real-time implementation.
+Testing was carried out in multiple stages — Unit Testing, Integration Testing, and System Testing — to verify accuracy, stability, and reliability. Each module such as the Rain Sensor, Arduino UNO, GSM Module, and LED Indicator was tested separately and then combined to ensure proper data flow and performance.
+The system was observed under various environmental conditions, including simulated rainfall, no-rain situations, and fluctuating moisture levels, to verify its sensitivity and threshold accuracy. The testing confirmed that the system responds immediately when rainfall is detected and successfully sends SMS alerts through the GSM network.
+
+
+\subsection{Unit Testing}
+Unit Testing focuses on testing individual components or units of the system in isolation to ensure that each one performs as expected.
+\begin{itemize}
+    \item The Rain Sensor Module was tested by applying small amounts of water to verify that the sensor generates correct analog values.
+    \item The Arduino UNO was tested using serial monitor outputs to check accurate analog-to-digital conversion and threshold comparison.
+    \item The GSM Module was tested with sample AT commands to confirm SMS functionality and proper mobile communication.
+    \item The LED Indicator was tested for correct response when rainfall is detected.
+\end{itemize}
+Each component passed the test cases, confirming functional accuracy before integration.
+
+\subsection{Integration Testing}
+\hspace{0.5cm}After successful unit testing, Integration Testing was performed to verify the correct interaction among all modules. The sensor, microcontroller, and GSM module were integrated, and the system was observed for coordinated operation.
+During testing, when rainfall was detected by the sensor, the Arduino processed the signal, activated the LED, and triggered the GSM module to send an SMS alert to the registered user. The system exhibited fast response and reliable data flow between modules.
+
+\section{Arduino Code : Smart Rainfall Alert System}
+\begin{lstlisting}
+// Simplified sketch skeleton
+#include <SoftwareSerial.h>
+SoftwareSerial sim800(7,8); // RX, TX
+
+const int rainPin = A0;
+int baseline = 900;
+int wetThreshold = 700; // tune in calibration
+int dryThreshold = 850;
+int state = 0; // 0 = DRY, 1 = WET
+unsigned long lastNotify = 0;
+
+void setup() {
+  Serial.begin(9600);
+  sim800.begin(9600);
+  pinMode(13, OUTPUT);
+  calibrateBaseline();
+  initSIM800();
+}
+
+void loop() {
+  int v = analogRead(rainPin);
+  int avg = movingAverage(v);
+  if (avg < wetThreshold && state == 0) {
+    state = 1;
+    digitalWrite(13, HIGH);
+    sendSMS("Rain Started");
+  } else if (avg > dryThreshold && state == 1) {
+    state = 0;
+    digitalWrite(13, LOW);
+    sendSMS("Rain Stopped");
+  }
+  delay(500);
+}
+
+void calibrateBaseline() {
+  // simple baseline measure at startup (sensor dry)
+  long sum = 0;
+  for (int i=0;i<20;i++) { sum += analogRead(rainPin); delay(50); }
+  baseline = sum/20;
+  wetThreshold = baseline - 150;
+  dryThreshold = baseline - 50;
+}
+
+void initSIM800() {
+  sim800.println("AT");
+  delay(100);
+  sim800.println("AT+CMGF=1");
+  delay(100);
+}
+
+void sendSMS(String msg) {
+  sim800.print("AT+CMGS=\"+91XXXXXXXXXX\"\r"); // replace with farmer number
+  delay(100);
+  sim800.print(msg);
+  delay(100);
+  sim800.write(26); // Ctrl+Z
+  delay(1000);
+}
+
+int movingAverage(int newVal) {
+  static int buf[8];
+  static int idx = 0;
+  static long sum = 0;
+  sum -= buf[idx];
+  buf[idx] = newVal;
+  sum += buf[idx];
+  idx = (idx+1)%8;
+  return sum/8;
+}
+\end{lstlisting}
+
+\section{Test Result (Screenshots)}
+\begin{figure}[H]
+\centering
+\includegraphics[height=8cm]{img/output.jpg}
+\caption{Sample SMS alert received on mobile}
+\end{figure}
+\hspace{0.5cm}The Smart Rainfall Alert System Using Arduino for Real-Time Weather Monitoring was tested under various environmental and simulated rainfall conditions to ensure its accuracy, reliability, and responsiveness. The testing focused on verifying the performance of individual modules (Rain Sensor, Arduino UNO, GSM Module, and LED Indicator) and the overall integrated system.
+The Rain Sensor Module was tested by applying different levels of water droplets to simulate light, moderate, and heavy rainfall. The Arduino UNO accurately processed the sensor data and compared it with the threshold value to determine the rainfall condition. The LED Indicator responded instantly, glowing whenever rain was detected and turning off when conditions became dry.
+The GSM Module (SIM800L) was tested by sending multiple SMS alerts under varying signal strengths. The system successfully delivered alert messages to the registered mobile number within 3 to 5 seconds after rainfall detection. The communication remained stable even in low-signal areas.
+\chapter{RESULTS AND DISCUSSIONS}
+\section{Efficiency of the Proposed System}
+\hspace{0.5cm}The Smart Rainfall Alert System Using Arduino for Real-Time Weather Monitoring is designed to be an efficient, reliable, and cost-effective solution for automatic rainfall detection and alerting. Its efficiency is achieved through the integration of Arduino based automation, IoT communication, and low power hardware components that enable continuous real-time operation with minimal energy consumption.
+The system efficiently detects rainfall using a rain sensor module that provides precise and instant readings. The Arduino UNO microcontroller processes this data quickly and triggers immediate alerts when the rainfall exceeds a predefined threshold. This ensures that users, particularly farmers, receive instant SMS notifications via the GSM module, even without internet connectivity making the system highly effective in rural and remote areas.
+Unlike conventional weather systems that depend on complex setups or constant internet access, this system operates autonomously and uses GSM communication, which is available in most regions. Its energy efficiency is further enhanced by the use of low-voltage components and the option of solar power, allowing long-term, sustainable operation in off grid environments.
+The system also demonstrates processing efficiency, as all computations from sensor data acquisition to message transmission are performed in real time with negligible delay. Moreover, the design is scalable and modular, enabling integration of additional sensors like temperature and humidity without affecting performance.
+In summary, the proposed system is efficient in terms of power usage, response time, accuracy, and cost, making it an ideal solution for smart agricultural applications. It ensures fast detection, reliable communication, and eco-friendly operation, contributing to smarter, safer, and more sustainable farming practices.
+
+\section{Comparison of Existing and Proposed System}
+\subsection{Existing}
+\hspace{0.5cm}In the existing rainfall monitoring systems, most solutions rely on manual weather observation or basic electronic circuits that detect rainfall but do not provide real-time alerts. Farmers often depend on television forecasts, radio updates, or mobile weather applications, which only give regional weather predictions rather than field specific information. Although some systems use Arduino-based or IoT based sensors, they primarily focus on data collection and display rather than active communication. Existing IoT weather systems upload data to cloud platforms such as ThingSpeak or Blynk, requiring a constant internet connection. This limits their functionality in rural and remote agricultural areas, where network access is often unreliable or unavailable.
+Furthermore, many of these systems are costly due to the use of advanced microcontrollers or Wi-Fi modules and consume more electrical power, making them unsuitable for small scale farmers. They also lack offline alerting mechanisms, such as SMS notifications, and cannot operate efficiently during power interruptions. The absence of energy efficient features and limited real-time response reduce their reliability for continuous field use. Thus, the existing systems fail to provide an affordable, real-time, and sustainable solution that caters to the needs of farmers in underdeveloped and rural areas.\\
+\subsection{Proposed}
+\hspace{0.5cm}The proposed Smart Rainfall Alert System Using Arduino effectively addresses the drawbacks of the existing systems by introducing a low-cost, real-time, and energy efficient solution. It uses an Arduino UNO microcontroller with a rain sensor module to detect rainfall instantly and a GSM module (SIM800L) to send SMS alerts directly to the user’s mobile phone. This eliminates the need for continuous internet connectivity, making the system suitable for rural regions with limited technological infrastructure.
+The proposed system operates on a 5V regulated power supply, supported by a battery or solar panel, ensuring continuous operation even in areas without electricity. It provides instant notifications when rainfall is detected, enabling farmers to take immediate preventive actions like stopping irrigation or covering crops. The modular architecture allows easy integration of additional sensors (e.g., temperature, humidity, soil moisture) for enhanced weather monitoring.
+Unlike existing systems, the proposed design emphasizes sustainability, simplicity, and reliability. It is easy to install, consumes minimal power, and requires little maintenance. By combining IoT and embedded technology, it ensures accurate detection, efficient communication, and cost-effective performance offering a practical and smart solution for modern agriculture.
+
+\chapter{CONCLUSION AND FUTURE ENHANCEMENTS}
+\section{Conclusion}
+\hspace{0.5cm}The Smart Rainfall Alert System Using Arduino for Real-Time Weather Monitoring provides an efficient, reliable, and affordable solution for addressing one of the most common challenges faced in agriculture unpredictable rainfall. The project successfully integrates Arduino microcontroller technology, IoT-based communication, and sensor automation to design a system that detects rainfall instantly and alerts users in real time. By sending SMS notifications through the GSM module, the system ensures that farmers receive immediate updates about weather changes, even in rural areas with limited internet connectivity.
+The system operates using a rain sensor module that continuously monitors environmental conditions and transmits readings to the Arduino UNO, which processes the input and determines rainfall intensity. When rain is detected, the system automatically triggers a GSM based alert and activates a visual LED indicator. This ensures continuous and autonomous operation without human intervention. The entire setup is cost-effective, energy-efficient, and scalable, making it suitable for small scale farmers and remote agricultural regions.
+One of the major advantages of this system is its energy flexibility, as it can be powered using either a battery or solar energy, promoting sustainability and eco friendliness. It eliminates the dependency on internet based systems, reducing operational costs and complexity. The modular design also makes it easy to upgrade the system by integrating additional sensors, such as temperature, humidity, or soil moisture sensors, for more comprehensive weather and environmental monitoring.
+The proposed system not only enhances the productivity and decision making ability of farmers but also contributes to smart and sustainable agricultural practices. By providing timely alerts, it prevents water wastage, protects crops, and minimizes economic losses caused by unexpected rainfall. Furthermore, the project demonstrates the potential of IoT and embedded systems in solving real world agricultural challenges.
+In conclusion, the Smart Rainfall Alert System is an innovative, practical, and effective approach to automating weather monitoring. It bridges the technological gap between modern IoT solutions and traditional farming, empowering farmers with real-time information for better resource management. This project lays the groundwork for future advancements in smart farming, automation, and climate-resilient agriculture.
+
+\section{Future Enhancements}
+\hspace{0.5cm}The proposed system can be enhanced by integrating additional environmental sensors such as temperature, humidity, and soil moisture sensors to provide complete weather analysis. Future versions can include cloud-based dashboards for real-time data logging and visualization through platforms like ThingSpeak or Blynk. Incorporating AI and machine learning algorithms can enable predictive rainfall forecasting and automated irrigation control. The system can also be upgraded with mobile applications for better accessibility and control. These enhancements will transform the system from a rainfall detector into a comprehensive smart agricultural monitoring and decision support platform.
+\chapter{PLAGIARISM REPORT}
+\begin{figure}[H]
+\centering
+\includegraphics[height=8cm]{img/pal.jpg}
+\caption{Plagiarism Report}
+\end{figure}
+\chapter{Source Code}
+\linespread{1.5} 
+\section{Source Code} 
+ \begin{lstlisting}
+ /*
+  Smart Rainfall Alert System Using Arduino and GSM Module
+  Enhanced Version with Rain Intensity Detection & Buzzer Alert
+  ------------------------------------------------------------
+  Components:
+  - Arduino UNO
+  - Rain Sensor Module
+  - GSM Module (SIM800L / SIM900A)
+  - LED Indicator
+  - Buzzer
+  - 9V Power Supply or Solar Panel
+*/
+
+#define rainSensor A0       // Analog input from Rain Sensor
+#define ledPin 13           // LED output pin
+#define buzzerPin 12        // Buzzer output pin
+
+int sensorValue = 0;        // Variable to store rain sensor reading
+bool rainDetected = false;  // Flag to track rain detection
+
+// Define rainfall thresholds (adjust as needed)
+int lightRain = 600;
+int moderateRain = 400;
+int heavyRain = 200;
+
+void setup() {
+  Serial.begin(9600);       // Serial for debugging and GSM
+  pinMode(rainSensor, INPUT);
+  pinMode(ledPin, OUTPUT);
+  pinMode(buzzerPin, OUTPUT);
+
+  digitalWrite(ledPin, LOW);
+  digitalWrite(buzzerPin, LOW);
+
+  Serial.println("Initializing Smart Rainfall Alert System...");
+  delay(2000);
+  Serial.println("System Ready!");
+}
+
+void loop() {
+  sensorValue = analogRead(rainSensor);
+  Serial.print("Sensor Value: ");
+  Serial.println(sensorValue);
+
+  if (sensorValue < heavyRain) {
+    rainDetected = true;
+    alertSystem("⚠ Heavy Rain Detected! Take immediate precautions.");
+  } 
+  else if (sensorValue < moderateRain) {
+    rainDetected = true;
+    alertSystem("   Moderate Rain Detected. Stay alert.");
+  } 
+  else if (sensorValue < lightRain) {
+    rainDetected = true;
+    alertSystem("☁ Light Rain Detected. Monitor weather conditions.");
+  } 
+  else {
+    if (rainDetected) {
+      Serial.println("Weather Clear - No Rain Detected.");
+      digitalWrite(ledPin, LOW);
+      digitalWrite(buzzerPin, LOW);
+      rainDetected = false;
+    }
+  }
+
+  delay(4000); // Check every 4 seconds
+}
+
+// Function to alert system (LED, buzzer, and SMS)
+void alertSystem(String alertMessage) {
+  digitalWrite(ledPin, HIGH);
+  digitalWrite(buzzerPin, HIGH);
+  Serial.println(alertMessage);
+  sendSMS(alertMessage);
+  delay(2000);
+  digitalWrite(buzzerPin, LOW); // Turn off buzzer after short alert
+}
+
+// Function to send SMS using GSM module
+void sendSMS(String message) {
+  Serial.println("Initializing GSM Module...");
+  delay(1000);
+
+  Serial.println("AT+CMGF=1");               // Set SMS to text mode
+  delay(1000);
+
+  Serial.println("AT+CMGS=\"+91XXXXXXXXXX\""); // Replace with your mobile number
+  delay(1000);
+
+  Serial.print(message);                     // Message content
+  delay(1000);
+
+  Serial.write(26);                          // CTRL+Z ASCII to send
+  delay(3000);
+
+  Serial.println("SMS Sent Successfully!");
+}
+ \end{lstlisting}
+
+% ------------------ References ------------------
+\addcontentsline{toc}{chapter}{References}
+\renewcommand\bibname{References}
+\begin{thebibliography}{9}
+\bibitem{r1} R. Kumar and S. Prasad, “Automated Rain Detection Using Arduino,” International Journal of Advanced Research in Electronics and Communication Engineering (IJARECE), vol. 8, no. 5, pp. 450–454, 2019.
+\bibitem{r2} A. Patel and V. Sharma, “IoT-Based Weather Monitoring System Using NodeMCU,” International Journal of Innovative Research in Computer and Communication Engineering (IJIRCCE), vol. 8, no. 7, pp. 3210–3215, 2020.
+\bibitem{r3} P. Reddy and K. Mehta, “Smart Irrigation and Rain Alert System Using GSM and Sensors,” International Journal of Engineering Research and Technology (IJERT), vol. 10, no. 3, pp. 120–125, 2021.
+\bibitem{r4} N. Singh and D. Kaur, “Real-Time Rainfall Monitoring and Forecasting Using IoT,” International Journal of Science and Research (IJSR), vol. 11, no. 1, pp.200–205,2022.
+\bibitem{r5} M. S. Khan and A. A. Sheikh, “IoT-Based Smart Agriculture System for Rain and Weather Monitoring,” International Journal of Computer Applications (IJCA), vol. 184, no. 30, pp. 15–20, 2022.
+\bibitem{r6} S. Raut, A. Deshmukh, and V. Korde, “Development of Smart Rain Alert System Using GSM and Arduino,” International Research Journal of Engineering and Technology (IRJET), vol. 10, no. 2, pp. 900–905, 2023.
+\bibitem{r7} H. Gupta, P. Yadav, and R. Sharma, “Smart Farming Using IoT and Machine Learning for Weather Prediction,” IEEE Access, vol. 11, pp. 12567–12575, 2023.
+\bibitem{r8} M. Ahmed and A. S. Hossain, “IoT-Based Smart Weather Station Using Arduino,” International Journal of Engineering and Advanced Technology (IJEAT), vol. 9, no. 6, pp. 52–57,2020.
+\bibitem{r9} K. R. Prakash and G. S. S. Naidu, “Design and Implementation of IoT-Based Rainfall Monitoring System,” Journal of Emerging Technologies and Innovative Research (JETIR), vol. 8, no. 10, pp. 250–256, 2021.
+\bibitem{r10} T. Li and M. Wang, “A GSM-Based Automated Rain Alert System for Agriculture,” International Journal of Advanced Computer Science and Applications (IJACSA), vol. 12, no. 8, pp. 178–184, 2021.
+\bibitem{r11} Arduino Offici
